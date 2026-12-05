@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viswa Interiors | Modular Kitchens, Wardrobes & Home Interiors</title>
+<meta name="description" content="Viswa Interiors designs and installs modular kitchens, wardrobes, TV units and full-home interiors. Request a free consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--ink:#1d2a2f;--mute:#5b686d;--line:#d9d9d3;--card:#fff;--accent:#b4863f;--accent-ink:#fff;
+--p1:#c8a574;--p2:#2f4b4f;--p3:#e8e3d8;--p4:#8a5a3b}
+@media(prefers-color-scheme:dark){:root{--bg:#141c1f;--ink:#eef0ee;--mute:#a3b0b4;--line:#2b393d;--card:#1b2629;--accent:#d3a257;--accent-ink:#141c1f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 1rem/1.65 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Manrope,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:clamp(1.6rem,4vw,2.4rem)}h3{font-size:1.2rem}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 1.25rem 'Bricolage Grotesque',sans-serif;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}nav ul a:hover{color:var(--ink)}
+#menuBtn{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:6px;font:inherit}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 24px;border-radius:6px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero p{color:var(--mute);max-width:46ch;font-size:1.1rem}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* modular cabinet wall */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,44px);gap:6px;padding:10px;background:var(--line);border-radius:10px}
+.pn{position:relative;border-radius:3px;background:var(--p1);transition:background .35s}
+.pn::after{content:"";position:absolute;background:rgba(0,0,0,.35);width:3px;height:16px;right:7px;top:50%;margin-top:-8px;border-radius:2px}
+.pn.b{background:var(--p2)}.pn.c{background:var(--p3)}.pn.d{background:var(--p4)}
+.pn.w2{grid-column:span 2}.pn.h2{grid-row:span 2}.pn.h3{grid-row:span 3}.pn.none::after{display:none}
+.pick{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap;color:var(--mute);font-size:.92rem}
+.pick button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.card p{margin:0;color:var(--mute)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.facts div{border-top:2px solid var(--accent);padding-top:8px}
+.facts b{display:block;font:700 1.6rem 'Bricolage Grotesque',sans-serif}.facts span{color:var(--mute);font-size:.9rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.steps li{counter-increment:s;border-left:3px solid var(--accent);padding-left:14px}
+.steps li::before{content:"Step " counter(s);display:block;font-weight:700;color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.proj{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.proj .ph{height:160px;position:relative;overflow:hidden}.proj .ph svg,.proj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.proj .ph span{position:absolute;left:8px;bottom:6px;font-size:.75rem;color:#fff;background:#0008;padding:2px 8px;border-radius:4px}.proj .ph img+span{display:none}
+.proj .tx{padding:14px 16px}.proj .tx p{margin:0;color:var(--mute);font-size:.92rem}
+.proj[hidden]{display:none}
+blockquote{margin:0}blockquote footer{margin-top:12px;font-weight:700;font-size:.92rem}
+.contact{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+form{display:grid;gap:14px}label{font-weight:700;font-size:.92rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%}
+.err{color:#c0392b;font-size:.85rem;font-weight:500;min-height:1em}
+#ok{display:none;padding:14px;border-radius:6px;background:var(--card);border:2px solid var(--accent);font-weight:700}
+footer.site{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+.todo{background:#fff3cd;color:#5c4400;padding:0 4px;border-radius:3px}
+@media(max-width:800px){
+.hero,.about,.contact{grid-template-columns:1fr;gap:32px}section{padding:52px 0}
+#menuBtn{display:block}
+nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+nav ul.open{display:flex}nav ul a{display:block;padding:14px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="brand" href="#home">Viswa Interiors</a>
+<button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu">
+<li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li>
+<li><a href="#projects">Projects</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></div></header>
+
+<main>
+<section id="home"><div class="wrap hero">
+<div>
+<h1>Modular interiors, built to fit your home.</h1>
+<p>Kitchens, wardrobes, TV units and whole-home interiors. We build the modules in our Jeedimetla workshop and fit them at your place.</p>
+<div class="row"><a class="btn" href="#contact">Get a free consultation</a><a class="btn alt" href="#projects">See our work</a></div>
+</div>
+<div>
+<div class="wall" id="wall" aria-label="Modular cabinet wall preview" role="img">
+<div class="pn h2"></div><div class="pn b h3"></div><div class="pn c h2"></div><div class="pn w2 d none"></div>
+<div class="pn c"></div><div class="pn"></div><div class="pn b h2"></div><div class="pn d w2 h2"></div>
+<div class="pn w2 c"></div><div class="pn"></div><div class="pn d"></div><div class="pn b w2"></div><div class="pn c w2"></div>
+</div>
+<div class="pick" id="pick"><span>Try a finish:</span>
+<button style="background:#c8a574" data-f="#c8a574,#2f4b4f,#e8e3d8,#8a5a3b" aria-label="Oak and teal" aria-pressed="true"></button>
+<button style="background:#7a8a99" data-f="#7a8a99,#1f2a38,#e6e9ec,#4b5563" aria-label="Slate and steel" aria-pressed="false"></button>
+<button style="background:#a8b89a" data-f="#a8b89a,#3d5a45,#eef0e6,#6b7a4e" aria-label="Sage and moss" aria-pressed="false"></button>
+<button style="background:#c9847a" data-f="#c9847a,#5a2e2e,#f3e6e1,#8d4b43" aria-label="Clay and wine" aria-pressed="false"></button>
+</div></div></div></section>
+
+<section id="about" style="background:var(--card)"><div class="wrap about">
+<div><h2>About Viswa Interiors</h2>
+<p>Viswa Interiors is a modular interiors business in Jeedimetla, Hyderabad. For 18 years we have been making storage and living spaces that are measured to your room, not squeezed into it.</p>
+<p>"Modular" simply means each unit is made in the workshop and fitted at your home. There is less dust and noise, the work is done faster, and if one unit ever gets damaged we can replace just that one instead of redoing the room.</p></div>
+<div class="facts">
+<div><b>150+</b><span>Homes completed</span></div>
+<div><b>18 yrs</b><span>In business</span></div>
+<div><b>1 team</b><span>Design to installation</span></div>
+<div><b>5 yr</b><span>Warranty on hardware</span></div>
+</div></div></section>
+
+<section id="services"><div class="wrap"><h2>What we build</h2>
+<div class="cols">
+<div class="card"><h3>Modular kitchens</h3><p>L-shaped, U-shaped, parallel or island. Soft-close drawers and surfaces that wipe clean.</p></div>
+<div class="card"><h3>Wardrobes</h3><p>Sliding or hinged doors, with drawers, shelves and hanging space planned around what you actually store.</p></div>
+<div class="card"><h3>TV units and living rooms</h3><p>Wall units, panels that hide the wires, and shelves sized to suit your room.</p></div>
+<div class="card"><h3>Bedrooms and study</h3><p>Beds with storage, study tables and bookshelves for kids and adults.</p></div>
+<div class="card"><h3>False ceilings and lighting</h3><p>Ceiling design and lights planned together with your furniture.</p></div>
+<div class="card"><h3>Full-home interiors</h3><p>One team for every room, with one plan, one budget and one handover date.</p></div>
+</div></div></section>
+
+<section id="process" style="background:var(--card)"><div class="wrap"><h2>How a project runs</h2>
+<ol class="steps">
+<li><h3>Meet and measure</h3>We visit your home, take measurements and listen to what you need.</li>
+<li><h3>Design and quote</h3>You get a layout, a choice of finishes and a written quote.</li>
+<li><h3>Build</h3>Your modules are made in our workshop.</li>
+<li><h3>Install and handover</h3>We fit everything, clean up and go through it with you.</li>
+</ol></div></section>
+
+<section id="projects"><div class="wrap"><h2>Projects</h2>
+<div class="filters" id="filters" role="group" aria-label="Filter projects">
+<button data-c="all" aria-pressed="true">All</button><button data-c="kitchen" aria-pressed="false">Kitchens</button>
+<button data-c="wardrobe" aria-pressed="false">Wardrobes</button><button data-c="living" aria-pressed="false">Living</button></div>
+<div class="cols" id="grid">
+<article class="proj" data-c="kitchen"><div class="ph"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#2f4b4f"/><rect x="20.0" y="18" width="43.4" height="42" fill="#e8e3d8"/><rect x="58.4" y="33.0" width="2" height="12" fill="#0005"/><rect x="65.4" y="18" width="43.4" height="42" fill="#e8e3d8"/><rect x="103.8" y="33.0" width="2" height="12" fill="#0005"/><rect x="110.8" y="18" width="43.4" height="42" fill="#e8e3d8"/><rect x="149.2" y="33.0" width="2" height="12" fill="#0005"/><rect x="156.2" y="18" width="43.4" height="42" fill="#e8e3d8"/><rect x="194.6" y="33.0" width="2" height="12" fill="#0005"/><rect x="201.6" y="18" width="43.4" height="42" fill="#e8e3d8"/><rect x="240.0" y="33.0" width="2" height="12" fill="#0005"/><rect x="245" y="18" width="35" height="42" fill="#cfc9bb"/><rect x="16" y="80" width="268" height="8" fill="#20282b"/><rect x="20.0" y="88" width="43.4" height="46" fill="#c8a574"/><rect x="58.4" y="105.0" width="2" height="12" fill="#0005"/><rect x="65.4" y="88" width="43.4" height="46" fill="#c8a574"/><rect x="103.8" y="105.0" width="2" height="12" fill="#0005"/><rect x="110.8" y="88" width="43.4" height="46" fill="#c8a574"/><rect x="149.2" y="105.0" width="2" height="12" fill="#0005"/><rect x="156.2" y="88" width="43.4" height="46" fill="#c8a574"/><rect x="194.6" y="105.0" width="2" height="12" fill="#0005"/><rect x="201.6" y="88" width="43.4" height="46" fill="#c8a574"/><rect x="240.0" y="105.0" width="2" height="12" fill="#0005"/><rect x="245" y="88" width="35" height="46" fill="#a98a5c"/><rect x="95" y="74" width="40" height="6" rx="2" fill="#8d9aa0"/><rect x="20" y="134" width="260" height="5" fill="#1b2326"/></svg><img src="images/kitchen-l.jpg" alt="L-shaped kitchen" loading="lazy" onerror="this.remove()"><span>Concept illustration</span></div><div class="tx"><h3>L-shaped kitchen</h3><p>Jeedimetla, 2025</p></div></article>
+<article class="proj" data-c="wardrobe"><div class="ph"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#8a5a3b"/><rect x="28" y="12" width="244" height="126" fill="#3b2a20"/><rect x="30" y="16" width="82" height="118" fill="#e8e3d8"/><rect x="109" y="16" width="82" height="118" fill="#c8a574"/><rect x="188" y="16" width="82" height="118" fill="#e8e3d8"/><rect x="104" y="60" width="2" height="30" fill="#0006"/><rect x="194" y="60" width="2" height="30" fill="#0006"/><rect x="28" y="136" width="244" height="4" fill="#20170f"/></svg><img src="images/wardrobe-sliding.jpg" alt="Sliding wardrobe" loading="lazy" onerror="this.remove()"><span>Concept illustration</span></div><div class="tx"><h3>Sliding wardrobe</h3><p>Kompally, 2025</p></div></article>
+<article class="proj" data-c="living"><div class="ph"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#4b5563"/><rect x="30" y="14" width="240" height="100" fill="#e6e9ec"/><rect x="95" y="28" width="110" height="62" rx="2" fill="#111"/><rect x="30" y="14" width="42" height="100" fill="#8a5a3b"/><rect x="228" y="14" width="42" height="100" fill="#8a5a3b"/><rect x="30" y="118" width="240" height="22" fill="#c8a574"/><rect x="78" y="126" width="2" height="8" fill="#0006"/><rect x="148" y="126" width="2" height="8" fill="#0006"/><rect x="218" y="126" width="2" height="8" fill="#0006"/></svg><img src="images/tv-unit.jpg" alt="TV unit" loading="lazy" onerror="this.remove()"><span>Concept illustration</span></div><div class="tx"><h3>TV unit and panel</h3><p>Suchitra, 2024</p></div></article>
+<article class="proj" data-c="kitchen"><div class="ph"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="#6b7a4e"/><rect x="18.0" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="55.3" y="32.0" width="2" height="12" fill="#0005"/><rect x="62.3" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="99.7" y="32.0" width="2" height="12" fill="#0005"/><rect x="106.7" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="144.0" y="32.0" width="2" height="12" fill="#0005"/><rect x="151.0" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="188.3" y="32.0" width="2" height="12" fill="#0005"/><rect x="195.3" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="232.7" y="32.0" width="2" height="12" fill="#0005"/><rect x="239.7" y="16" width="42.3" height="44" fill="#eef0e6"/><rect x="277.0" y="32.0" width="2" height="12" fill="#0005"/><rect x="14" y="78" width="272" height="8" fill="#2a3322"/><rect x="18.0" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="55.3" y="104.0" width="2" height="12" fill="#0005"/><rect x="62.3" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="99.7" y="104.0" width="2" height="12" fill="#0005"/><rect x="106.7" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="144.0" y="104.0" width="2" height="12" fill="#0005"/><rect x="151.0" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="188.3" y="104.0" width="2" height="12" fill="#0005"/><rect x="195.3" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="232.7" y="104.0" width="2" height="12" fill="#0005"/><rect x="239.7" y="86" width="42.3" height="48" fill="#a8b89a"/><rect x="277.0" y="104.0" width="2" height="12" fill="#0005"/><rect x="120" y="72" width="36" height="6" rx="2" fill="#8d9aa0"/><rect x="18" y="134" width="264" height="5" fill="#222a1b"/></svg><img src="images/kitchen-parallel.jpg" alt="Parallel kitchen" loading="lazy" onerror="this.remove()"><span>Concept illustration</span></div><div class="tx"><h3>Parallel kitchen</h3><p>Kukatpally, 2024</p></div></article>
+</div>
+<p style="color:var(--mute);margin-top:16px">These are concept illustrations. Real project photos will replace them.</p></div></section>
+
+<section id="reviews" style="background:var(--card)"><div class="wrap"><h2>What you can expect from us</h2>
+<div class="cols">
+<div class="card"><h3>A clear written quote</h3><p>You see the layout, finishes and price on paper before any work starts.</p></div>
+<div class="card"><h3>Measured at your home</h3><p>Every module is made to the real size of your room, so it fits properly.</p></div>
+<div class="card"><h3>Tidy installation</h3><p>Modules arrive ready to fit, and we clean up before we hand over.</p></div>
+<div class="card"><h3>Support after handover</h3><p>If a hinge, drawer or panel gives trouble, call us and we will sort it out.</p></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap contact">
+<div><h2>Book a free consultation</h2>
+<p>Tell us a little about your space and we'll call you back to fix a time to visit.</p>
+<p><b>Phone:</b> +91 98765 43210<br><b>Email:</b> viswa.interiors@example.com<br><b>Address:</b> Shop 12, Main Road, Jeedimetla, Hyderabad 500055<br><b>Hours:</b> Mon–Sat, 10 am – 7 pm</p></div>
+<form id="f" novalidate>
+<label>Name<input id="n" autocomplete="name"><span class="err" id="en"></span></label>
+<label>Phone<input id="p" type="tel" autocomplete="tel"><span class="err" id="ep"></span></label>
+<label>What do you need?<select id="s"><option>Modular kitchen</option><option>Wardrobe</option><option>TV unit</option><option>Full-home interiors</option><option>Other</option></select></label>
+<label>Details<textarea id="m" rows="4" placeholder="Room size, area, when you want it done"></textarea></label>
+<button class="btn" type="submit">Send enquiry</button>
+<div id="ok" role="status"></div>
+</form></div></section>
+</main>
+
+<footer class="site"><div class="wrap">© <span id="yr"></span> Viswa Interiors. Website made as a student project, with the owner's permission.</div></footer>
+
+<script>
+// mobile menu
+const mb=document.getElementById('menuBtn'),mn=document.getElementById('menu');
+mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded',false)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+// finish picker
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ b.dataset.f.split(',').forEach((c,i)=>document.documentElement.style.setProperty('--p'+(i+1),c));});
+// project filter
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('#grid .proj').forEach(p=>p.hidden=!(b.dataset.c==='all'||p.dataset.c===b.dataset.c));});
+// form: validate, then open WhatsApp with the message (set the number below)
+const WA_NUMBER='919876543210'; // owner's WhatsApp number with country code
+document.getElementById('f').onsubmit=e=>{
+ e.preventDefault();
+ const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim();
+ document.getElementById('en').textContent=n?'':'Enter your name.';
+ document.getElementById('ep').textContent=/^[+\d][\d\s-]{8,14}$/.test(p)?'':'Enter a valid phone number.';
+ if(!n||!/^[+\d][\d\s-]{8,14}$/.test(p))return;
+ const t=`Hi Viswa Interiors, I am ${n} (${p}). I need: ${document.getElementById('s').value}. ${document.getElementById('m').value}`;
+ const ok=document.getElementById('ok');ok.style.display='block';
+ ok.textContent='Thanks, '+n+'! WhatsApp is opening so you can send us your enquiry.';
+ window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t),'_blank');
+};
+</script>
+</body>
+</html>
